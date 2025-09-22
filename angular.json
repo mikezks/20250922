@@ -308,6 +308,36 @@
           }
         }
       }
+    },
+    "federation": {
+      "projectType": "library",
+      "root": "libs/shared/federation",
+      "sourceRoot": "libs/shared/federation/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "libs/shared/federation/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "libs/shared/federation/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "libs/shared/federation/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
     }
   }
 }
