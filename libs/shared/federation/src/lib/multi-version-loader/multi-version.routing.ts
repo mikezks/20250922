@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
-import { MultiVersionConfig } from "./multi-version.model";
+import { multiVersionConfig } from "./multi-version.config";
 import { MultiVersionWrapper } from "./multi-version.wrapper";
+
 
 export function loadMultiVersionMfe(
   remoteName: string,
@@ -10,6 +11,6 @@ export function loadMultiVersionMfe(
   return [{
     path: '',
     component: MultiVersionWrapper,
-    data: { remoteName, exposedModule, elementName }
+    data: multiVersionConfig(remoteName, exposedModule, elementName)
   }];
 }
