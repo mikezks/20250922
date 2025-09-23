@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from '@flight-demo/shared/core';
+import { loadMultiVersionMfe } from '@flight-demo/shared/federation';
 
 
 export const APP_ROUTES: Routes = [
@@ -23,6 +24,14 @@ export const APP_ROUTES: Routes = [
   {
     path: 'boarding',
     loadChildren: () => import('@flight-demo/domain/boarding')
+  },
+  {
+    path: 'demo',
+    loadChildren: () => loadMultiVersionMfe(
+      'miles',
+      './bootstrap',
+      'mfe-miles'
+    )
   },
   {
     path: '**',
