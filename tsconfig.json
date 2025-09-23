@@ -88,6 +88,12 @@
     },
     {
       "path": "./libs/shared/federation/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/miles/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/miles/tsconfig.spec.json"
     }
   ]
 }
