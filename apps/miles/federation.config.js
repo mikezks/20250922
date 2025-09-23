@@ -5,7 +5,8 @@ module.exports = withNativeFederation({
   name: 'miles',
 
   exposes: {
-    './Component': './apps/miles/src/app/app.ts',
+    './component': './apps/miles/src/app/views/overview.ts',
+    './bootstrap': './apps/miles/src/bootstrap.ts'
   },
 
   shared: {

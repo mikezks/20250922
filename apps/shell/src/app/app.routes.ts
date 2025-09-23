@@ -1,7 +1,7 @@
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Routes } from '@angular/router';
 import { HomeComponent } from '@flight-demo/shared/core';
-import { loadMultiVersionMfe } from '@flight-demo/shared/federation';
+import { fullMatchFirstSegment, loadMultiVersionMfe } from '@flight-demo/shared/federation';
 
 
 export const APP_ROUTES: Routes = [
@@ -27,11 +27,11 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('@flight-demo/domain/boarding')
   },
   {
-    path: 'miles',
-    loadComponent: () => loadRemoteModule('miles', './Component')
+    path: 'miles-single',
+    loadComponent: () => loadRemoteModule('miles', './component')
   },
   {
-    path: 'demo',
+    matcher: fullMatchFirstSegment('miles'),
     loadChildren: () => loadMultiVersionMfe(
       'miles',
       './bootstrap',

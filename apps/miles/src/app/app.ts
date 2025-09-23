@@ -1,10 +1,26 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { MfeRouterNavigation } from '@flight-demo/shared/federation';
+
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  imports: [
+    RouterLink, RouterOutlet
+  ],
+  hostDirectives: [MfeRouterNavigation],
+  template: `
+    <ul>
+      <li>
+        <a routerLink="miles/overview">Overview</a>
+      </li>
+      <li>
+        <a routerLink="miles/detail/3">Detail</a>
+      </li>
+    </ul>
+
+    <router-outlet />
+  `
 })
 export class App {
   protected readonly title = signal('miles');

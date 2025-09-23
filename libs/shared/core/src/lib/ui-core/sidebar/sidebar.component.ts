@@ -52,9 +52,16 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         </li>
 
         <li routerLinkActive="active">
+          <a routerLink="miles-single">
+            <i class="icon icon-boarding"></i>
+            <p>Miles Single</p>
+          </a>
+        </li>
+
+        <li routerLinkActive="active">
           <a routerLink="miles">
             <i class="icon icon-boarding"></i>
-            <p>Miles</p>
+            <p>Miles Multi</p>
           </a>
         </li>
 
